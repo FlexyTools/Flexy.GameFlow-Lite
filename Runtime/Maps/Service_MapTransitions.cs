@@ -6,7 +6,7 @@ namespace Flexy.GameFlow.Maps
 		[SerializeField]	String?			_playerMobTag;
 		[SerializeField]	ELoadMode		_defaultLoadMode;
 	
-		private GameObject?	_persistedPlayerMob;
+		protected GameObject?	_persistedPlayerMob;
 	
 		public virtual async	UniTask				GoToMap_AtPoint			( MapPortal portal, ELoadMode loadMode = default, GameObject? ctx = null )	
 		{

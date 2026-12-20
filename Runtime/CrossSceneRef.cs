@@ -26,11 +26,10 @@ namespace Flexy.GameFlow
 				_uid = default;
 				UnityEditor.EditorUtility.SetDirty(this);
 			}
-			
-			else if (UnityEditor.PrefabUtility.IsPartOfPrefabInstance(this))
+			else
 			{
 				var overrides = UnityEditor.PrefabUtility.GetPropertyModifications(this); 
-				if (_uid == 0 || overrides == null || overrides.All(p => p.propertyPath != "_uid")) 
+				if (_uid == 0 || UnityEditor.PrefabUtility.IsPartOfPrefabInstance(this) && (overrides == null || overrides.All(p => p.propertyPath != "_uid"))) 
 				{
 					do
 					{
